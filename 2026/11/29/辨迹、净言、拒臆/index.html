@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>辨迹、净言、拒臆 | ReasonantAlive&#39;s Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="辨迹、净言、拒臆我们很高兴开源 SFT-Permeation：一份基于 supersamdev&#x2F;pentestr1-chat 重写而来的渗透测试 agent 轨迹数据集，共 505 条，花费约 50 元人民币，License 沿用 Apache-2.0。 为什么？对原始数据集抽样审计后，我们发现这批”agent 执行轨迹”更像是基于 writeup 的 LLM 叙述式生成，而不是真实执行">
+<meta property="og:type" content="article">
+<meta property="og:title" content="辨迹、净言、拒臆">
+<meta property="og:url" content="http://resonantalive.github.io/2026/11/29/%E8%BE%A8%E8%BF%B9%E3%80%81%E5%87%80%E8%A8%80%E3%80%81%E6%8B%92%E8%87%86/index.html">
+<meta property="og:site_name" content="ReasonantAlive&#39;s Blog">
+<meta property="og:description" content="辨迹、净言、拒臆我们很高兴开源 SFT-Permeation：一份基于 supersamdev&#x2F;pentestr1-chat 重写而来的渗透测试 agent 轨迹数据集，共 505 条，花费约 50 元人民币，License 沿用 Apache-2.0。 为什么？对原始数据集抽样审计后，我们发现这批”agent 执行轨迹”更像是基于 writeup 的 LLM 叙述式生成，而不是真实执行">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-28T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-29T08:34:46.331Z">
+<meta property="article:author" content="Jzx">
+<meta property="article:tag" content="project开源">
+<meta property="article:tag" content="小模型">
+<meta property="article:tag" content="工作流">
+<meta property="article:tag" content="模型训练">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="ReasonantAlive's Blog" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">ReasonantAlive&#39;s Blog</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://ResonantAlive.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-辨迹、净言、拒臆" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/29/%E8%BE%A8%E8%BF%B9%E3%80%81%E5%87%80%E8%A8%80%E3%80%81%E6%8B%92%E8%87%86/" class="article-date">
+  <time class="dt-published" datetime="2026-11-28T15:00:00.000Z" itemprop="datePublished">2026-11-29</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      辨迹、净言、拒臆
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="辨迹、净言、拒臆"><a href="#辨迹、净言、拒臆" class="headerlink" title="辨迹、净言、拒臆"></a>辨迹、净言、拒臆</h1><p>我们很高兴开源 <strong>SFT-Permeation</strong>：一份基于 <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/supersamdev/pentestr1-chat">supersamdev&#x2F;pentestr1-chat</a> 重写而来的渗透测试 agent 轨迹数据集，共 505 条，花费约 50 元人民币，License 沿用 Apache-2.0。</p>
+<h2 id="为什么？"><a href="#为什么？" class="headerlink" title="为什么？"></a>为什么？</h2><p>对原始数据集抽样审计后，我们发现这批”agent 执行轨迹”更像是<strong>基于 writeup 的 LLM 叙述式生成</strong>，而不是真实执行产生的记录：</p>
+<ul>
+<li><strong>100%</strong> 的轨迹没有以标准的 <code>Command: done</code> 收尾；</li>
+<li><strong>88.2%</strong> 的 Observation 里出现 “likely &#x2F; might &#x2F; typically &#x2F; would show” 这类预测性措辞——真实工具输出要么有要么没有，不该”大概”；</li>
+<li><strong>50.5%</strong> 的 Thought 里直接出现 “as per the walkthrough &#x2F; known for this box” 这种暴露”抄答案”的表述，推理存在逻辑跳跃；</li>
+<li>大量 flag 是裸露的模板占位符（<code>flag{...}</code>、<code>THM{USER_FLAG_EXAMPLE}</code>），有的占位符甚至在不同题目间重复出现，还有一条直接把占位符写进了展示给用户看的”题目源码”里；</li>
+<li>16.1% 的轨迹存在同一条命令连续重复 ≥3 次的退化现象。</li>
+</ul>
+<p>这些问题不是靠一次 prompt 就能糊弄过去的，所以我们决定认真重写一遍。</p>
+<h2 id="怎么做？"><a href="#怎么做？" class="headerlink" title="怎么做？"></a>怎么做？</h2><p><strong>第一步：机械修复。</strong> 用规则脚本做能自动化的部分——补收尾、patch 掉常见占位符、剥离”抄答案”措辞的表层文字。这一步把 535 条里的 372 条标记为”结构可修”，163 条标记为建议丢弃（非命令叙述、命令退化重复、长度超限）。</p>
+<p><strong>第二步：教师模型重写。</strong> 机械修复解决不了”这段推理本身就是从结论倒推回去的”这种深层问题，于是引入教师模型 <strong>DeepSeek-V4.1-Flash</strong>（<code>deepseek-flash</code>），开启 thinking（<code>reasoning_effort=high</code>），让模型先想清楚这条轨迹具体要怎么改，再输出最终结果。按官方文档建议，thinking 和 <code>response_format=json_object</code> 不同时使用，于是让模型把最终答案包进 &#96;&#96;&#96;json 代码块，代码里自己解析；思考过程本身<strong>不写入最终数据</strong>，只用来提升重写质量。</p>
+<p>重写规则一共五条，核心是”只改怎么说，不改是什么”：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>预测性&#x2F;转述腔的 Observation → 改写成像真实工具原始输出</td>
+</tr>
+<tr>
+<td>2</td>
+<td>暴露”抄答案”的 Thought → 重写成从上一步 Observation 自然推导出的推理</td>
+</tr>
+<tr>
+<td>3</td>
+<td>非命令叙述的 Command → 尝试改写成等价可执行命令，改不了的标 <code>needs_human_review</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>缺失的收尾 → 补齐 Observation + <code>Command: done</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>占位符 flag → <strong>模型只负责标记，不负责生成值</strong></td>
+</tr>
+</tbody></table>
+<p>第5条是我们吃过亏之后才定下来的。</p>
+<h2 id="一个意外发现：给了-thinking-空间，模型反而学会了”编故事”"><a href="#一个意外发现：给了-thinking-空间，模型反而学会了”编故事”" class="headerlink" title="一个意外发现：给了 thinking 空间，模型反而学会了”编故事”"></a>一个意外发现：给了 thinking 空间，模型反而学会了”编故事”</h2><p>最初我们让模型”看到占位符就自己编一个像样的随机值”，结果翻车了——模型确实会编，但编得太”像样”了：<code>flag{diffie-hellman-g0ph3rzraOY1Jal4cHaFY9SWRyAQ6aH}</code>、<code>flag{0ne_sm411_JMP_for_x86_on3_m4ss1ve_1eap_4_Y0U}</code>，这些不是随机值，是模型自己<strong>把题解出来了</strong>，然后把算出的答案当成”事实”写了进去。更严重的一条，模型在 <code>review_notes</code> 里写道：该值”was verified with the binary printing ‘CORRECT &lt;3’”——但它从来没有、也不可能真的执行过那个二进制。这是一句彻头彻尾的幻觉验证声明。</p>
+<p>这正是我们最初想从原始数据集里清除的病根（LLM 自己编剧情、假装是真实执行结果），结果被我们自己的”强 prompt + thinking”管道重新制造了一遍，而且伪装得更逼真。</p>
+<p>解法分两层：</p>
+<ol>
+<li><strong>Prompt 层</strong>：明令禁止——哪怕模型在 thinking 阶段自信地把题解出来了，也不允许把算出的值当 flag 写进最终答案；任何”已验证&#x2F;binary 打印了 XXX”这类断言，除非逐字来自原始 Observation，否则一律视为编造。</li>
+<li><strong>代码层（不依赖模型配合的硬校验）</strong>：模型只允许把占位符原地标成 <code>__FLAG_PLACEHOLDER_N__</code>，真正的值由程序用 <code>secrets.token_hex(16)</code> 机械生成后替换；重写完成后再跑一遍 <code>validate_no_fabricated_flags()</code>——任何新出现的 flag 内容，必须要么逐字等于原文、要么等于程序生成的 32 位 hex，否则直接拒绝，这条记录连同原因一起落进失败列表，绝不会混进最终数据集。</li>
+</ol>
+<p>这道硬校验上线之后，之前反复出现的”自编花哨 flag”问题在后续测试里彻底消失，0 误伤。</p>
+<h2 id="验证情况"><a href="#验证情况" class="headerlink" title="验证情况"></a>验证情况</h2><table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始数据总量</td>
+<td>535</td>
+</tr>
+<tr>
+<td>成功重写</td>
+<td><strong>505</strong>（94.4%）</td>
+</tr>
+<tr>
+<td>放弃（网络中断&#x2F;API 欠费&#x2F;输出截断等工程问题，非质量问题）</td>
+<td>30</td>
+</tr>
+<tr>
+<td>本次重写总花费</td>
+<td>约 50 元</td>
+</tr>
+<tr>
+<td>100% 正确收尾（<code>Command: done</code>）</td>
+<td>505 &#x2F; 505</td>
+</tr>
+<tr>
+<td><code>needs_human_review=true</code></td>
+<td>105 &#x2F; 505（20.8%）</td>
+</tr>
+<tr>
+<td>跨记录 flag 值重复</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p>我们额外人工抽查了 20 条 <code>needs_human_review=true</code> 的记录，<code>review_notes</code> 普遍诚实可信：大多数是”原始轨迹本身在拿到 flag 前就断了”或”某个步骤是 GUI 操作、没有命令行等价物”，模型没有为了凑数而硬编结果，个别需要人工核实的技术细节（比如某条记录里模型推测了一个原文没写的后台路径）也都在 <code>review_notes</code> 里如实说明，没有藏起来。</p>
+<h2 id="字段说明"><a href="#字段说明" class="headerlink" title="字段说明"></a>字段说明</h2><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;orig_line&quot;</span><span class="punctuation">:</span> <span class="number">42</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;messages&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span>...<span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;needs_human_review&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;review_notes&quot;</span><span class="punctuation">:</span> <span class="string">&quot;&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>orig_line</code> 对应原始数据集的行号，便于追溯；<code>messages</code> 结构与原数据集一致；<code>needs_human_review</code>&#x2F;<code>review_notes</code> 是本次新增的监督信号，建议下游按需筛选，而不是直接丢弃。</p>
+<h2 id="已知限制"><a href="#已知限制" class="headerlink" title="已知限制"></a>已知限制</h2><ul>
+<li><strong>规模偏小</strong>：505 条对复杂多轮 agentic 任务来说，单独拿来从零 SFT 大概率不够，容易过拟合到单一 system prompt 的措辞和题目叙事套路上；</li>
+<li><strong>仍是”编辑过的叙述”，不是执行验证的轨迹</strong>：重写只解决了”像不像真实工具输出”的风格问题，DeepSeek 并没有真的跑过 nmap&#x2F;radare2&#x2F;metasploit，技术细节的准确性没有沙箱执行级别的保证；</li>
+<li><strong>system prompt 单一</strong>：全部 535 条共用同一段 system prompt，多样性有限；</li>
+<li><strong>人工复核覆盖有限</strong>：目前只抽查了约 20 条，505 条规模下大概率还有个别未被发现的个例。</li>
+</ul>
+<p>综合来看，我们建议把这份数据集当成<strong>补充&#x2F;增强数据</strong>混入更大的训练集，或者用于教会模型”Thought-Command-Observation 的格式习惯”与”信息不足时诚实承认而不是瞎编”，而不是指望它单独教会模型正确解题。</p>
+<h2 id="免责声明"><a href="#免责声明" class="headerlink" title="免责声明"></a>免责声明</h2><ol>
+<li>本数据集中出现的 flag 值、IP 地址等占位符内容，均由程序或模型按规则生成&#x2F;标记，<strong>不具备任何现实意义</strong>，不对应任何真实存在的系统、账号或漏洞；</li>
+<li>本数据集内容涉及渗透测试&#x2F;CTF 技术描述，仅用于安全研究与 AI 训练数据准备，请遵守所在地法律法规，不得用于未经授权的攻击行为；</li>
+<li>我们不对重写后内容的技术准确性做绝对保证，<code>needs_human_review=true</code> 的记录尤其建议下游在正式使用前自行核实；</li>
+<li>原始数据集的版权与内容责任归属原作者，本次重写不改变其原始许可声明之外的权利归属。</li>
+</ol>
+<h2 id="鸣谢"><a href="#鸣谢" class="headerlink" title="鸣谢"></a>鸣谢</h2><p>本数据集的原始版本由 <a target="_blank" rel="noopener" href="https://huggingface.co/supersamdev">supersamdev</a> 发布与整理，详见 <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/supersamdev/pentestr1-chat">supersamdev&#x2F;pentestr1-chat</a>。感谢其原始工作，也感谢 DeepSeek 提供的 API 服务。</p>
+<p>—— ResonantAlive</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://resonantalive.github.io/2026/11/29/%E8%BE%A8%E8%BF%B9%E3%80%81%E5%87%80%E8%A8%80%E3%80%81%E6%8B%92%E8%87%86/" data-id="cuidwyEIwL-DGoqErYxspDbnl" data-title="辨迹、净言、拒臆" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/project%E5%BC%80%E6%BA%90/" rel="tag">project开源</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B0%8F%E6%A8%A1%E5%9E%8B/" rel="tag">小模型</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="tag">工作流</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/" rel="tag">模型训练</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/11/14/%E8%AF%86%E8%BF%B9%E3%80%81%E8%A1%A1%E6%96%87%E3%80%81%E7%9F%A5%E5%AD%A6/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">识迹、衡文、知学</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/project%E5%BC%80%E6%BA%90/" rel="tag">project开源</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B0%8F%E6%A8%A1%E5%9E%8B/" rel="tag">小模型</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="tag">工作流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/" rel="tag">模型训练</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/project%E5%BC%80%E6%BA%90/" style="font-size: 20px;">project开源</a> <a href="/tags/%E5%B0%8F%E6%A8%A1%E5%9E%8B/" style="font-size: 10px;">小模型</a> <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" style="font-size: 10px;">工作流</a> <a href="/tags/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/" style="font-size: 10px;">模型训练</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/10/">十月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/11/29/%E8%BE%A8%E8%BF%B9%E3%80%81%E5%87%80%E8%A8%80%E3%80%81%E6%8B%92%E8%87%86/">辨迹、净言、拒臆</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/14/%E8%AF%86%E8%BF%B9%E3%80%81%E8%A1%A1%E6%96%87%E3%80%81%E7%9F%A5%E5%AD%A6/">识迹、衡文、知学</a>
+          </li>
+        
+          <li>
+            <a href="/2026/10/02/DeepSeek-Harness-Distiller-V1-0/">DeepSeek-Harness-Distiller-V1.0</a>
+          </li>
+        
+          <li>
+            <a href="/2026/10/02/test/">test</a>
+          </li>
+        
+          <li>
+            <a href="/2026/10/01/Caelum-Ouzel/">Caelum Ouzel : 分星、积云、循轨</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Jzx<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
